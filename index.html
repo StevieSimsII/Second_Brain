@@ -560,6 +560,16 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
         ]
       },
       {
+        "id": "2026-12-01-orchestrating-coding-agents-across-providers-devices-and-machines-with-t-767317e487",
+        "title": "Orchestrating Coding Agents Across Providers, Devices, and Machines with T3 Code",
+        "date": "2026-12-01",
+        "shared_tags": [
+          "ai-agents",
+          "automation-workflows",
+          "developer-tools"
+        ]
+      },
+      {
         "id": "2026-11-03-dataverse-metadata-as-the-semantic-layer-for-reliable-inventory-agents-7d9268be94",
         "title": "Dataverse Metadata as the Semantic Layer for Reliable Inventory Agents",
         "date": "2026-11-03",
@@ -568,15 +578,76 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
           "automation-workflows",
           "mcp"
         ]
+      }
+    ]
+  },
+  {
+    "id": "2026-12-01-orchestrating-coding-agents-across-providers-devices-and-machines-with-t-767317e487",
+    "title": "Orchestrating Coding Agents Across Providers, Devices, and Machines with T3 Code",
+    "date": "2026-12-01",
+    "tags": [
+      "coding-agents",
+      "multi-agent-systems",
+      "developer-tools",
+      "remote-development",
+      "workflow-orchestration"
+    ],
+    "source": "https://www.youtube.com/watch?v=366n1_4WQ9s",
+    "source_type": "youtube",
+    "channel": "lustoykov",
+    "published": "2026-11-27",
+    "duration_seconds": 1351,
+    "minutes": 22.5,
+    "minutes_estimated": false,
+    "tldr": "T3 Code centralizes multiple coding-agent providers, projects, browsers, mobile access, and remote machines in one workspace. Its main value is coordinated delegation across environments, although the demonstrated workflow still has confusing setup paths, stale state, and rough edges.",
+    "topics": [
+      "ai-agents",
+      "coding-agents",
+      "automation-workflows"
+    ],
+    "kind": "tutorial",
+    "depth": 2,
+    "actionability": 2,
+    "content": "## TL;DR\n\n> T3 Code centralizes multiple coding-agent providers, projects, browsers, mobile access, and remote machines in one workspace. Its main value is coordinated delegation across environments, although the demonstrated workflow still has confusing setup paths, stale state, and rough edges.\n\n## Key Takeaways\n\n1. Use a fast model as an orchestrator to delegate independent tasks to stronger worker models without blocking the main conversation.\n2. Choose the activity view for processing a stream of threads across projects; enable the “boring sidebar” when stable project grouping matters more.\n3. Link environments before asking an agent on one computer to start threads on another; reverse-direction delegation may require the separate “Link back” action.\n4. Prefer a Tailscale connection when direct device access is desired; the presenter says T3 Connect routes traffic through a third-party relay.\n5. Treat threads as an operational queue: settle completed work, snooze deferred work, and configure pull-request merges to settle related threads automatically.\n6. Verify environment and model selections when delegating—the demonstration launched an unexpected default model because the requested agent type was not specified.\n7. The presenter reports using 23 billion tokens over 30 days, illustrating why a unified provider, token, limit, and cost view can matter for heavy multi-agent use.\n\n## Key Moments\n\n- [0:36](https://www.youtube.com/watch?v=366n1_4WQ9s&t=36s) — See how providers, projects, usage, and linked computers fit into one workspace.\n- [4:45](https://www.youtube.com/watch?v=366n1_4WQ9s&t=285s) — Watch one orchestrator create and link worker threads using Claude and Gemini models.\n- [5:51](https://www.youtube.com/watch?v=366n1_4WQ9s&t=351s) — Learn when to settle, snooze, or restore threads and how the activity view differs from project grouping.\n- [10:34](https://www.youtube.com/watch?v=366n1_4WQ9s&t=634s) — Pair an iPhone directly through Tailscale and a QR-code authorization flow.\n- [13:04](https://www.youtube.com/watch?v=366n1_4WQ9s&t=784s) — Observe a merged pull request automatically settling its worker and parent threads.\n- [16:07](https://www.youtube.com/watch?v=366n1_4WQ9s&t=967s) — Delegate architecture and bug investigations from a MacBook Pro to agents running on a Mac mini.\n- [18:47](https://www.youtube.com/watch?v=366n1_4WQ9s&t=1127s) — Enable reverse delegation and discover load balancing based on available CPU and memory.\n- [20:04](https://www.youtube.com/watch?v=366n1_4WQ9s&t=1204s) — Share control of a browser running on a remote machine between the user and an agent.\n\n## Overview\n\nT3 Code is presented as a control plane for running coding agents from multiple providers inside shared projects and threads. The demonstrated workspace combines local repositories, GitHub items, terminals, browsers, device simulators, a mobile client, and multiple Macs.\n\nThe approach is most relevant to developers running several agents concurrently or distributing work across machines. The review finds the integration unusually capable while also documenting confusing settings, stale environments and servers, unexpected defaults, project reordering, and telemetry concerns.\n\n## Key Concepts\n\n- **Orchestrator and worker agents**: A responsive model can remain in the main thread while creating specialized worker threads on other providers. In the demonstration, the orchestrator asks Claude- and Gemini-based workers to produce separate website redesigns and links their threads for navigation.\n- **Thread lifecycle**: Threads act as units of work rather than permanent chat records. Settling removes completed threads from the active view, snoozing postpones them, and either state can be reversed; pull-request merges can also trigger settlement automatically.\n- **Activity view versus project view**: The activity view sorts recent work across projects and suits queue-like task processing. The optional “boring sidebar” groups threads by project, trading immediacy for a clearer structural overview.\n- **Environments and directional links**: An environment represents a machine on which projects and agents can run. Adding a machine and linking it are distinct operations, and the demonstrated link initially permits delegation in only one direction until “Link back” is used.\n- **Mobile and network access**: The mobile app can display threads and take control of an integrated browser. The presenter demonstrates direct access through Tailscale and contrasts it with T3 Connect, which he says uses a third-party relay.\n- **Shared browser control**: An agent can operate a browser attached to a local or remote environment while the user observes it. The user can take control for manual interaction and release control when the agent needs to resume testing.\n- **Integrated development surfaces**: Threads can expose linked GitHub issues and pull requests, files, terminals, local servers, browser panels, and iOS or Android simulators. Visual artifacts can also render inline or open in the integrated browser.\n- **Operational visibility**: The usage interface aggregates limits, tokens, and estimated costs across supported providers and models. The presenter notes that Anti-Gravity usage was not fully displayed during the review, so aggregation may be incomplete.\n\n## How It Works\n\n1. Add each provider and choose favorite model-and-effort combinations for quicker selection.\n2. Import a local repository as a project, or start a thread without a project for general questions.\n3. Assign a fast model as the coordinating thread and ask it to create clearly specified worker threads.\n4. Name the provider, model, effort, target machine, task, and expected deliverable in each delegation request.\n5. Review linked worker threads through either the activity queue or project-grouped sidebar; settle or snooze them as appropriate.\n6. Add remote computers as environments, enable linked environments, pair them, and use “Link back” if delegation must work both ways.\n7. Connect mobile access through T3 Connect or direct network access such as the demonstrated Tailscale setup.\n8. Inspect code, GitHub items, terminals, simulators, and browsers in the workspace, explicitly transferring browser control between human and agent when necessary.\n9. Monitor provider limits, token consumption, and costs, while checking for missing provider data or stale environment state.\n\n## Training Exercise\n\n1. Import a small Git repository into T3 Code and enable the project-grouped sidebar.\n2. Create one orchestrator thread and ask it to launch two workers: one to inspect architecture and one to identify likely bugs.\n3. Explicitly state the provider, model, effort level, machine, permission expectations, and required output for each worker.\n4. Follow the linked threads, snooze one, restore it, and settle the other to practice lifecycle management.\n5. Open the project in the integrated browser and alternate control between yourself and an agent during a simple UI check.\n6. If a second machine is available, clone the project there, link the environments in both directions, and repeat one worker task remotely.\n7. Finish by checking the usage view and recording any unexpected model choice, stale server, missing metric, approval interruption, or confusing setting encountered.\n\n## Test Yourself\n\n\u003cdetails>\u003csummary>When should you use the activity view instead of the project-grouped sidebar?\u003c/summary>\n\nUse the activity view when rapidly processing incoming work across many projects, with settle and snooze acting like queue controls. Use the project-grouped sidebar when you need a stable overview of each project and its threads.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>Why is adding a remote machine not sufficient for cross-machine delegation?\u003c/summary>\n\nThe demonstration first adds the Mac mini over SSH, but delegation remains blocked until “linked environments” is enabled and the machines are paired. Delegating in the reverse direction also requires linking back.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>What safeguards should you apply before delegating several remote agent threads?\u003c/summary>\n\nConfirm the target machine, provider, model, effort level, repository availability, and permission mode. The presenter’s unspecified worker type produced an unwanted default model, and remote workers paused for approval until their access was changed.\n\n\u003c/details>\n\n## Further Reading\n\n- [T3 Code Review: Best Multi-Agent Workspace?](https://www.youtube.com/watch?v=366n1_4WQ9s)",
+    "related": [
+      {
+        "id": "2026-11-03-agentic-software-delivery-across-models-repositories-tools-and-git-aa911d4212",
+        "title": "Agentic software delivery across models, repositories, tools, and Git",
+        "date": "2026-11-03",
+        "shared_tags": [
+          "ai-agents",
+          "automation-workflows",
+          "coding-agents",
+          "developer-tools"
+        ]
       },
       {
-        "id": "2026-08-05-mobile-canvas-local-simulator-control-for-github-copilot-via-canvas-and--358f4eebd1",
-        "title": "Mobile Canvas: local simulator control for GitHub Copilot via canvas and MCP",
-        "date": "2026-08-05",
+        "id": "2026-08-20-agent-host-in-vs-code-persistent-agent-sessions-across-projects-web-and--a3271cd006",
+        "title": "Agent Host in VS Code: Persistent Agent Sessions Across Projects, Web, and Machines",
+        "date": "2026-08-20",
         "shared_tags": [
           "ai-agents",
           "developer-tools",
-          "mcp"
+          "remote-development"
+        ]
+      },
+      {
+        "id": "2026-12-01-model-agnostic-agent-workflows-across-multiple-devices-with-t3-code-41e20754d8",
+        "title": "Model-Agnostic Agent Workflows Across Multiple Devices with T3 Code",
+        "date": "2026-12-01",
+        "shared_tags": [
+          "ai-agents",
+          "automation-workflows",
+          "developer-tools"
+        ]
+      },
+      {
+        "id": "2026-10-05-three-skills-for-orchestrating-reviewing-and-improving-ai-coding-work-104ea24944",
+        "title": "Three Skills for Orchestrating, Reviewing, and Improving AI Coding Work",
+        "date": "2026-10-05",
+        "shared_tags": [
+          "ai-agents",
+          "coding-agents"
         ]
       }
     ]
@@ -9938,6 +10009,16 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
     "content": "## TL;DR\n\n> Buzz is presented as a unified workspace where people, AI agents, repositories, project history, and compute share the same context. The speaker argues that this centralization enables stronger multi-agent collaboration and reduces context loss, though the product’s performance and novelty claims are not independently verified in the lesson.\n\n## Key Takeaways\n\n1. Treat shared context—not merely access to more models—as the foundation of effective multi-agent work.\n2. Give proposing, critiquing, and synthesizing agents access to the same prior decisions, repository state, constraints, and discussions.\n3. Keep code, planning, agent activity, and review in one searchable workspace when traceability and decision reconstruction matter.\n4. Use adversarial workflows in which agents debate and critique one another before producing a final answer; the speaker claims this improves writing, research, and coding outputs.\n5. Buzz is described as supporting local models with hardware-based recommendations, making local inference accessible without expert setup.\n6. The speaker presents pooled community hardware as a shared-compute layer that can host models for other workspace members.\n7. Treat Buzz’s performance and novelty claims as promotional unless they are independently tested or verified.\n\n## Overview\n\nThis lesson explains how the video presents Buzz: a chat workspace that combines humans, AI agents, repositories, and local/shared compute in one system. The core educational idea is not that Buzz is definitively better than Slack, Discord, or GitHub, but that the speaker sees its main innovation as centralized context. The transcript provides a strong product walkthrough and many use cases, but most performance and novelty claims are promotional and not independently verified in the source.\n\n## Key Concepts\n\n- **Centralized Context**: The speaker argues that Buzz’s main advantage is putting conversations, agents, repositories, and project history in one place. In the lesson’s terms, this means an agent can act with more relevant shared history instead of working from isolated chat threads or separate tools.\n- **Native Multi-Agent Collaboration**: Buzz is described as treating AI agents as first-class participants in channels rather than bolt-on bots. The practical implication is that multiple agents can participate in the same discussion without custom glue code, plugins, or manual copy-pasting between tools.\n- **Adversarial AI Workflows**: A repeated pattern in the transcript is asking agents to debate each other before producing an answer. The speaker claims this improves outputs for writing, research, and coding because different models can critique and refine each other’s ideas.\n- **Built-In Repositories**: The video says repositories and projects live inside Buzz itself. That matters because code, discussion, and agent activity are presented as part of the same workspace, which reduces context loss between planning, implementation, and review.\n- **Traceability and Search**: Buzz is presented as searchable across messages, agent outputs, and even thinking logs. In a knowledge-system lesson, this matters because durable work requires being able to reconstruct why a decision happened, who proposed it, and what alternatives were considered.\n- **Local AI as a Practical Default**: The speaker emphasizes how easily local models can be started inside Buzz, including model recommendations based on available hardware. The key lesson is that local inference is framed not as an expert-only setup, but as something ordinary users should be able to turn on quickly.\n- **Shared Compute**: The most novel claim in the transcript is pooled compute across a community. According to the speaker, members can contribute machines, host models collectively, and let others use those agents in a shared workspace, creating a kind of decentralized intelligence layer.\n\n## How It Works\n\nBased on the transcript, Buzz works like a channel-based workspace where humans and AI agents coexist in the same conversation. Each channel can include multiple agents, and those agents can directly respond to one another, enabling debate-driven workflows. Projects and repositories are also described as built in, so coding activity happens beside discussion rather than in a separate service. The speaker’s central model is that better AI performance comes from richer shared context: conversation history, agent descriptions, prior discussions, project state, and other agents’ contributions are all said to be available within the same environment. On top of that, Buzz reportedly supports local models and a shared-compute layer, where community members contribute hardware so others can access hosted models. From a personal knowledge base perspective, the important mechanism is unification: discussion, implementation, review, and retrieval are all presented as parts of one searchable system.\n\n## Training Exercise\n\nDesign a small multi-agent workflow for a project you already understand. First, define one task that benefits from competing perspectives, such as drafting a design decision, reviewing code, or researching options. Then specify three roles: one agent proposes a solution, one agent critiques it, and one agent synthesizes the final answer. List what shared context each role would need to work well: prior decisions, repository state, team constraints, and earlier discussions. Finally, write a short reflection on which parts of this workflow require true shared context and which parts could still work in isolated chat tools. If you can identify where context loss would hurt output quality, you have captured the transcript’s main lesson.\n\n## Test Yourself\n\n\u003cdetails>\u003csummary>What does the lesson identify as Buzz’s central innovation?\u003c/summary>\n\nThe lesson identifies centralized context: conversations, agents, repositories, project history, and compute are brought into one workspace. The speaker argues that this gives agents more relevant shared history and reduces context loss.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>How does an adversarial multi-agent workflow operate?\u003c/summary>\n\nOne agent proposes a solution, another critiques it, and a third synthesizes the final answer. All three should share relevant decisions, repository state, constraints, and earlier discussions.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>Why should the claims about Buzz be interpreted cautiously?\u003c/summary>\n\nThe source provides a product walkthrough, but its claims about performance, output quality, and novelty are promotional and not independently verified in the lesson.\n\n\u003c/details>\n\n## Further Reading\n\n- [YouTube source](https://www.youtube.com/watch?v=RA0E_luzfBM)",
     "related": [
       {
+        "id": "2026-12-01-orchestrating-coding-agents-across-providers-devices-and-machines-with-t-767317e487",
+        "title": "Orchestrating Coding Agents Across Providers, Devices, and Machines with T3 Code",
+        "date": "2026-12-01",
+        "shared_tags": [
+          "ai-agents",
+          "developer-tools",
+          "multi-agent-systems"
+        ]
+      },
+      {
         "id": "2026-09-17-scaling-reasoning-with-multi-agent-systems-coordination-measurement-and--ea603a59e6",
         "title": "Scaling Reasoning with Multi-Agent Systems: Coordination, Measurement, and Safety",
         "date": "2026-09-17",
@@ -9962,16 +10043,6 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
         "shared_tags": [
           "ai-agents",
           "developer-tools"
-        ]
-      },
-      {
-        "id": "2026-08-03-designing-effective-claude-code-skills-from-a-documentation-first-repo-d9adf4c3a0",
-        "title": "Designing Effective Claude Code Skills from a Documentation-First Repo",
-        "date": "2026-08-03",
-        "shared_tags": [
-          "ai-agents",
-          "developer-tools",
-          "knowledge-management"
         ]
       }
     ]
