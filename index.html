@@ -49,16 +49,95 @@
   .search-wrap input:focus { border-color: var(--accent); }
   .search-wrap input::placeholder { color: var(--muted); }
 
-  .tags-wrap { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; max-height: 90px; overflow-y: auto; }
+  .sidebar-filters { flex-shrink: 0; background: var(--sidebar); }
+
+  .topics-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px 8px 16px; border-bottom: 1px solid var(--border);
+  }
+  .topics-scroll {
+    display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; flex: 1; min-width: 0;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+  }
+  .topics-scroll::-webkit-scrollbar { display: none; }
   .tag-pill {
     background: var(--tag-bg); color: var(--muted); border: 1px solid var(--border);
     border-radius: 20px; padding: 2px 10px; font-size: 11px; cursor: pointer;
-    transition: all .15s; user-select: none; white-space: nowrap;
+    transition: all .15s; user-select: none; white-space: nowrap; flex-shrink: 0;
+    font-family: inherit; line-height: 1.4;
   }
   .tag-pill:hover { border-color: var(--accent); color: var(--accent); }
   .tag-pill.topic, .art-tag.topic { border-color: var(--accent2); }
   .art-profile { margin-top: 8px; font-size: 13px; color: var(--accent2); }
   .tag-pill.active { background: var(--accent); color: #0d1117; border-color: var(--accent); font-weight: 600; }
+
+  .topics-more {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
+    background: var(--bg); color: var(--accent); border: 1px solid var(--accent);
+    border-radius: 20px; padding: 3px 10px; font-size: 11px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; font-family: inherit;
+  }
+  .topics-more:hover { background: var(--card-hover); }
+  .topics-more.has-selection { background: var(--accent); color: #0d1117; }
+  .topics-badge {
+    display: none; min-width: 16px; height: 16px; padding: 0 4px;
+    border-radius: 999px; background: #0d1117; color: var(--accent);
+    font-size: 10px; font-weight: 700; align-items: center; justify-content: center;
+  }
+  .topics-more.has-selection .topics-badge { display: inline-flex; }
+
+  .topics-sheet { display: none; position: fixed; inset: 0; z-index: 50; }
+  .topics-sheet.open { display: block; }
+  .topics-sheet-backdrop { position: absolute; inset: 0; background: rgba(1, 4, 9, 0.6); }
+  .topics-sheet-panel {
+    position: absolute; background: var(--sidebar); border: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .topics-sheet-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px 10px; border-bottom: 1px solid var(--border); gap: 12px;
+  }
+  .topics-sheet-header h2 { font-size: 16px; font-weight: 600; }
+  .topics-sheet-close {
+    background: none; border: none; color: var(--accent); font-size: 14px;
+    cursor: pointer; font-family: inherit; padding: 4px 2px;
+  }
+  .topics-sheet-search { padding: 10px 16px; border-bottom: 1px solid var(--border); }
+  .topics-sheet-search input {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; color: var(--text); padding: 8px 12px; font-size: 16px;
+    outline: none; font-family: inherit;
+  }
+  .topics-sheet-search input:focus { border-color: var(--accent); }
+  .topics-clear {
+    display: none; margin: 8px 16px 0; background: none; border: 1px solid var(--border);
+    color: var(--muted); border-radius: 6px; padding: 6px 10px; font-size: 12px;
+    cursor: pointer; font-family: inherit; text-align: left;
+  }
+  .topics-clear.visible { display: block; }
+  .topics-sheet-list { flex: 1; overflow-y: auto; padding: 4px 0 12px; }
+  .topics-sheet-item {
+    display: grid; grid-template-columns: 8px 1fr auto; align-items: center; gap: 10px;
+    width: 100%; background: none; border: 0; color: var(--text);
+    padding: 10px 16px; font-size: 13px; cursor: pointer; font-family: inherit; text-align: left;
+  }
+  .topics-sheet-item:hover { background: var(--card-hover); }
+  .topics-sheet-item.active { color: var(--accent); font-weight: 600; background: var(--card-hover); }
+  .topics-sheet-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topics-sheet-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); opacity: .45; }
+  .topics-sheet-item.topic .topics-sheet-dot { background: var(--accent2); opacity: 1; }
+  .topics-sheet-count { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+  .topics-sheet-empty { padding: 24px 16px; color: var(--muted); font-size: 13px; text-align: center; }
+
+  @media (min-width: 769px) {
+    .topics-sheet-panel {
+      top: 140px; left: 8px; width: calc(var(--sidebar-w) - 16px); max-height: min(520px, 70vh);
+      border-radius: 12px; box-shadow: 0 16px 48px rgba(0,0,0,.55);
+    }
+    .topics-sheet-search input { font-size: 13px; }
+  }
 
   .article-list { flex: 1; overflow-y: auto; padding: 8px 0; }
   .article-list::-webkit-scrollbar { width: 4px; }
@@ -129,7 +208,7 @@
   .sidebar-actions { display: flex; gap: 6px; margin-top: 10px; }
   .tool-btn { flex: 1; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 12px; cursor: pointer; }
   .tool-btn:hover, .tool-btn.active { border-color: var(--accent); color: var(--accent); }
-  .type-filter { display: flex; gap: 4px; padding: 8px 16px 0; }
+  .type-filter { display: flex; gap: 4px; padding: 8px 16px; }
   .type-btn { flex: 1; background: none; border: 1px solid var(--border); color: var(--muted); border-radius: 6px; padding: 3px 0; font-size: 11px; cursor: pointer; }
   .type-btn.active { background: var(--tag-bg); color: var(--text); border-color: var(--muted); }
   .card-tldr { font-size: 12px; color: var(--muted); margin: 2px 0 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -192,9 +271,21 @@
     .sidebar {
       width: 100%; min-width: unset; height: 100%;
       border-right: none; border-bottom: none;
-      display: flex;
+      display: flex; overflow-y: auto; overflow-x: hidden;
     }
     .main { display: none; }
+
+    /* Title/actions scroll away; search + type + topics stay put */
+    .sidebar-header { padding: 12px 16px 8px; }
+    .search-wrap { padding: 8px 16px; }
+    .search-wrap input { font-size: 16px; }
+    .type-filter { padding: 6px 16px; }
+    .sidebar-filters {
+      position: sticky; top: 0; z-index: 5;
+      background: var(--sidebar);
+    }
+    .article-list { overflow: visible; flex: none; }
+    body.topics-sheet-open .sidebar { overflow: hidden; }
 
     /* When an article is open: hide sidebar, show main full-screen */
     .app.article-open .sidebar { display: none; }
@@ -211,6 +302,14 @@
 
     .article-view, .dash { padding: 20px 16px; }
     .article-view .art-title { font-size: 20px; }
+
+    .topics-sheet-panel {
+      left: 0; right: 0; bottom: 0; width: 100%;
+      max-height: min(78dvh, 640px);
+      border-radius: 16px 16px 0 0;
+      padding-bottom: env(safe-area-inset-bottom);
+      box-shadow: 0 -8px 32px rgba(0,0,0,.4);
+    }
   }
 </style>
 </head>
@@ -225,11 +324,18 @@
         <button class="tool-btn" id="resurface-btn" title="Open a random note you captured 2+ weeks ago">&#127922; Resurface</button>
       </div>
     </div>
-    <div class="search-wrap">
-      <input id="search" type="text" placeholder="Search articles..." autocomplete="off"/>
+    <div class="sidebar-filters">
+      <div class="search-wrap">
+        <input id="search" type="text" placeholder="Search articles..." autocomplete="off"/>
+      </div>
+      <div class="type-filter" id="types"></div>
+      <div class="topics-bar">
+        <div class="topics-scroll" id="tags"></div>
+        <button type="button" class="topics-more" id="topics-more" aria-haspopup="dialog" aria-controls="topics-sheet" aria-expanded="false" title="Browse all topics">
+          Topics<span class="topics-badge" id="topics-badge"></span>
+        </button>
+      </div>
     </div>
-    <div class="type-filter" id="types"></div>
-    <div class="tags-wrap" id="tags"></div>
     <div class="article-list" id="list"></div>
     <div class="sidebar-footer">
       <a href="https://github.com/StevieSimsII/Second_Brain" target="_blank" rel="noopener">
@@ -434,6 +540,20 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
   </main>
 </div>
 
+<div class="topics-sheet" id="topics-sheet" aria-hidden="true">
+  <div class="topics-sheet-backdrop" id="topics-sheet-backdrop"></div>
+  <div class="topics-sheet-panel" id="topics-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="topics-sheet-title">
+    <div class="topics-sheet-header">
+      <h2 id="topics-sheet-title">Topics</h2>
+      <button type="button" class="topics-sheet-close" id="topics-sheet-close">Done</button>
+    </div>
+    <div class="topics-sheet-search">
+      <input id="topics-search" type="search" placeholder="Search topics..." autocomplete="off"/>
+    </div>
+    <button type="button" class="topics-clear" id="topics-clear">Clear topic filter</button>
+    <div class="topics-sheet-list" id="topics-sheet-list"></div>
+  </div>
+</div>
 <div class="tip" id="tip"></div>
 <script id="articles-data" type="application/json">[
   {
@@ -24397,17 +24517,108 @@ const allTags = [
   ...byCount(topicCounts),
   ...byCount(tagCounts).filter(t => tagCounts[t] >= 4 && !canonicalTopics.has(t)),
 ];
+const filterCounts = {};
+ARTICLES.forEach(a => {
+  new Set([...(a.topics || []), ...(a.tags || [])]).forEach(t => {
+    filterCounts[t] = (filterCounts[t] || 0) + 1;
+  });
+});
+const TOP_TOPIC_COUNT = 6;
+
+function rowTags() {
+  const top = allTags.slice(0, TOP_TOPIC_COUNT);
+  if (activeTag && !top.includes(activeTag)) return [activeTag, ...top];
+  return top;
+}
+
+function isTopicsSheetOpen() {
+  return document.getElementById("topics-sheet").classList.contains("open");
+}
+
+function positionTopicsSheet() {
+  const panel = document.getElementById("topics-sheet-panel");
+  if (window.innerWidth <= 768) {
+    panel.style.top = "";
+    panel.style.left = "";
+    panel.style.width = "";
+    return;
+  }
+  const bar = document.querySelector(".topics-bar");
+  const sidebar = document.querySelector(".sidebar");
+  const rect = bar.getBoundingClientRect();
+  const maxH = Math.min(520, window.innerHeight * 0.7);
+  let top = rect.bottom + 6;
+  if (top + 280 > window.innerHeight) top = Math.max(12, window.innerHeight - maxH - 12);
+  panel.style.top = top + "px";
+  panel.style.left = "8px";
+  panel.style.width = (sidebar.getBoundingClientRect().width - 16) + "px";
+}
+
+function renderTopicsSheetList() {
+  const list = document.getElementById("topics-sheet-list");
+  const q = (document.getElementById("topics-search").value || "").toLowerCase().trim();
+  const items = allTags.filter(t => !q || t.toLowerCase().includes(q));
+  if (!items.length) {
+    list.innerHTML = `<div class="topics-sheet-empty">No topics match</div>`;
+    return;
+  }
+  list.innerHTML = items.map(t => {
+    const count = filterCounts[t] || 0;
+    return `<button type="button" class="topics-sheet-item${activeTag === t ? " active" : ""}${canonicalTopics.has(t) ? " topic" : ""}" data-tag="${escHtml(t)}">
+      <span class="topics-sheet-dot" aria-hidden="true"></span>
+      <span class="topics-sheet-name">${escHtml(t)}</span>
+      <span class="topics-sheet-count">${count}</span>
+    </button>`;
+  }).join("");
+}
+
+function openTopicsSheet() {
+  const sheet = document.getElementById("topics-sheet");
+  document.getElementById("topics-search").value = "";
+  renderTopicsSheetList();
+  positionTopicsSheet();
+  sheet.classList.add("open");
+  sheet.setAttribute("aria-hidden", "false");
+  document.getElementById("topics-more").setAttribute("aria-expanded", "true");
+  document.body.classList.add("topics-sheet-open");
+  setTimeout(() => document.getElementById("topics-search").focus(), 30);
+}
+
+function closeTopicsSheet(restoreFocus = true) {
+  const sheet = document.getElementById("topics-sheet");
+  if (!sheet.classList.contains("open")) return;
+  sheet.classList.remove("open");
+  sheet.setAttribute("aria-hidden", "true");
+  document.getElementById("topics-more").setAttribute("aria-expanded", "false");
+  document.body.classList.remove("topics-sheet-open");
+  if (restoreFocus) document.getElementById("topics-more").focus();
+}
+
+function toggleTopicsSheet() {
+  if (isTopicsSheetOpen()) closeTopicsSheet();
+  else openTopicsSheet();
+}
+
+function setActiveTag(tag) {
+  activeTag = activeTag === tag ? null : tag;
+  renderTags();
+  renderList();
+}
 
 // ── Render tags ───────────────────────────────────────────────────────────────
 function renderTags() {
   const wrap = document.getElementById("tags");
-  wrap.innerHTML = allTags.map(t =>
-    `<span class="tag-pill${activeTag === t ? " active" : ""}${canonicalTopics.has(t) ? " topic" : ""}" data-tag="${t}">${t}</span>`
+  wrap.innerHTML = rowTags().map(t =>
+    `<button type="button" class="tag-pill${activeTag === t ? " active" : ""}${canonicalTopics.has(t) ? " topic" : ""}" data-tag="${escHtml(t)}">${escHtml(t)}</button>`
   ).join("");
-  wrap.querySelectorAll(".tag-pill").forEach(el => el.addEventListener("click", () => {
-    activeTag = activeTag === el.dataset.tag ? null : el.dataset.tag;
-    renderTags(); renderList();
-  }));
+  wrap.querySelectorAll(".tag-pill").forEach(el => el.addEventListener("click", () => setActiveTag(el.dataset.tag)));
+  const more = document.getElementById("topics-more");
+  more.classList.toggle("has-selection", !!activeTag);
+  more.title = activeTag ? `Topics (filtered to ${activeTag})` : "Browse all topics";
+  more.setAttribute("aria-label", activeTag ? `Topics, 1 selected: ${activeTag}` : "Topics");
+  document.getElementById("topics-badge").textContent = activeTag ? "1" : "";
+  document.getElementById("topics-clear").classList.toggle("visible", !!activeTag);
+  if (isTopicsSheetOpen()) renderTopicsSheetList();
 }
 
 // ── Type filter ───────────────────────────────────────────────────────────────
@@ -24533,10 +24744,7 @@ function openArticle(id) {
   }
 
   document.getElementById("main").querySelectorAll(".art-tag").forEach(el =>
-    el.addEventListener("click", () => {
-      activeTag = activeTag === el.dataset.tag ? null : el.dataset.tag;
-      renderTags(); renderList();
-    })
+    el.addEventListener("click", () => setActiveTag(el.dataset.tag))
   );
 
   document.getElementById("main").querySelectorAll(".related-note").forEach(el =>
@@ -24744,10 +24952,29 @@ function resurface() {
 document.getElementById("stats-btn").addEventListener("click", showStats);
 document.getElementById("resurface-btn").addEventListener("click", resurface);
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
+  if (e.key === "Escape" && isTopicsSheetOpen()) {
+    e.preventDefault(); closeTopicsSheet(); return;
+  }
+  if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT" && document.activeElement.tagName !== "TEXTAREA") {
     e.preventDefault(); document.getElementById("search").focus();
   }
 });
+document.getElementById("topics-more").addEventListener("click", toggleTopicsSheet);
+document.getElementById("topics-sheet-backdrop").addEventListener("click", closeTopicsSheet);
+document.getElementById("topics-sheet-close").addEventListener("click", closeTopicsSheet);
+document.getElementById("topics-search").addEventListener("input", renderTopicsSheetList);
+document.getElementById("topics-clear").addEventListener("click", () => {
+  activeTag = null;
+  renderTags(); renderList();
+});
+document.getElementById("topics-sheet-list").addEventListener("click", e => {
+  const item = e.target.closest(".topics-sheet-item");
+  if (!item) return;
+  activeTag = item.dataset.tag;
+  renderTags(); renderList();
+  closeTopicsSheet(false);
+});
+window.addEventListener("resize", () => { if (isTopicsSheetOpen()) positionTopicsSheet(); });
 
 // ── Search ────────────────────────────────────────────────────────────────────
 document.getElementById("search").addEventListener("input", e => {

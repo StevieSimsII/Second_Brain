@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from build_site import _parse_page, add_related_articles
+from build_site import HTML_TEMPLATE, _parse_page, add_related_articles
 
 
 class RelatedArticlesTests(unittest.TestCase):
@@ -85,6 +85,26 @@ class PageMetadataTests(unittest.TestCase):
             '---\ntitle: "Video"\nsource: "https://www.youtube.com/watch?v=abc"\n---\n\nBody.'
         )
         self.assertIsNone(page["minutes"])
+
+
+class TopicFilterChromeTests(unittest.TestCase):
+    def test_template_uses_compact_topics_bar_and_searchable_sheet(self) -> None:
+        self.assertIn('class="topics-bar"', HTML_TEMPLATE)
+        self.assertIn('class="topics-scroll" id="tags"', HTML_TEMPLATE)
+        self.assertIn('id="topics-more"', HTML_TEMPLATE)
+        self.assertIn('id="topics-sheet"', HTML_TEMPLATE)
+        self.assertIn('id="topics-search"', HTML_TEMPLATE)
+        self.assertIn("const TOP_TOPIC_COUNT = 6;", HTML_TEMPLATE)
+        self.assertIn("function openTopicsSheet()", HTML_TEMPLATE)
+        self.assertNotIn("max-height: 90px", HTML_TEMPLATE)
+        self.assertNotIn("class=\"tags-wrap\"", HTML_TEMPLATE)
+
+    def test_tag_filtering_still_matches_topics_and_tags(self) -> None:
+        self.assertIn(
+            "if (activeTag && !(a.tags || []).includes(activeTag) && !(a.topics || []).includes(activeTag)) return false;",
+            HTML_TEMPLATE,
+        )
+        self.assertIn("if (activeType && a.source_type !== activeType) return false;", HTML_TEMPLATE)
 
 
 if __name__ == "__main__":
