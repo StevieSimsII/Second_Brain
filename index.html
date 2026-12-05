@@ -631,6 +631,83 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
     ]
   },
   {
+    "id": "2026-12-05-hill-climbing-agentic-ui-design-with-comparative-review-loops-3d3c45cb11",
+    "title": "Hill-Climbing Agentic UI Design with Comparative Review Loops",
+    "date": "2026-12-05",
+    "tags": [
+      "ai-agents",
+      "ui-design",
+      "evaluation",
+      "hill-climbing",
+      "software-engineering"
+    ],
+    "source": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+    "source_type": "youtube",
+    "channel": "Theo - t3․gg",
+    "published": "2026-11-03",
+    "duration_seconds": 1904,
+    "minutes": 31.7,
+    "minutes_estimated": false,
+    "tldr": "Turn subjective UI improvement into an iterative hill climb: generate screenshots, compare them with strong references, collect independent reviews, fix recurring weaknesses, and repeat. The approach can make agent output substantially better, but unstable scoring means human judgment and stronger programmatic evaluations remain essential.",
+    "topics": [
+      "ai-agents",
+      "product-and-design",
+      "llm-evaluation",
+      "coding-agents"
+    ],
+    "kind": "deep-dive",
+    "depth": 3,
+    "actionability": 2,
+    "content": "## TL;DR\n\n> Turn subjective UI improvement into an iterative hill climb: generate screenshots, compare them with strong references, collect independent reviews, fix recurring weaknesses, and repeat. The approach can make agent output substantially better, but unstable scoring means human judgment and stronger programmatic evaluations remain essential.\n\n## Key Takeaways\n\n1. Evaluate UI beside strong reference products; the same revised interface received a 9/10 in isolation but only 7.4/10 when compared with Claude Code and Codex.\n2. Use multiple independent reviewers and preserve their work as read-only; agreement across models is more informative than one model judging its own implementation.\n3. Review visual evidence, not merely source code: capture before-and-after screenshots and annotate subtle changes such as hierarchy, contrast, typography, radii, and truncation.\n4. Treat scores as noisy optimization signals rather than objective truth; unchanged reference screenshots received different scores across rounds.\n5. Escalate expensive reviewers gradually: the presenter first used one model, then added Opus and Muse after the cheaper reviewer reached the target.\n6. Separate a mergeable improvement from an experimental climb by branching into a new worktree before pursuing increasingly demanding targets.\n7. Prefer programmatic evaluations when possible; the presenter reports using an 88-case tool-behavior dataset to improve correctness while later reducing tool-description context.\n\n## Key Moments\n\n- [6:12](https://www.youtube.com/watch?v=xq0eB8vxeqk&t=372s) — A concrete goal turns UI polishing into a scored, multi-reviewer iteration loop.\n- [8:47](https://www.youtube.com/watch?v=xq0eB8vxeqk&t=527s) — Subjective visual scores are shown to be less reliable than programmatically verified performance targets.\n- [12:58](https://www.youtube.com/watch?v=xq0eB8vxeqk&t=778s) — A nominal 9/10 result fails the presenter's own comparison against competing interfaces.\n- [14:30](https://www.youtube.com/watch?v=xq0eB8vxeqk&t=870s) — Adding Claude Code and Codex screenshots changes the evaluation from isolated approval to comparative judgment.\n- [17:07](https://www.youtube.com/watch?v=xq0eB8vxeqk&t=1027s) — Reviewers are introduced progressively to conserve limited model usage while continuing the climb.\n- [20:12](https://www.youtube.com/watch?v=xq0eB8vxeqk&t=1212s) — Unchanged reference designs receive shifting scores, exposing nondeterminism and possible target leakage.\n- [26:28](https://www.youtube.com/watch?v=xq0eB8vxeqk&t=1588s) — The UI experiment is generalized into a method for converting engineering problems into measurable hills.\n- [29:04](https://www.youtube.com/watch?v=xq0eB8vxeqk&t=1744s) — A programmatic evaluation guides both perfect behavior and a subsequent reduction in description size.\n\n## Overview\n\nThe lesson presents agentic improvement as hill climbing: define a score, let an agent change the product, evaluate the result, and repeat until it clears a threshold. For UI work, the presenter used screenshots, comparisons with established interfaces, and reviews from several models because design quality could not be captured by a simple unit test.\n\nThis matters to engineers using agents for work that is tedious, subjective, or highly iterative. The experiment suggests that useful results can emerge from a simple feedback loop, while also demonstrating its risks: scores drift, goals can bias reviewers, and greater precision becomes disproportionately expensive.\n\n## Key Concepts\n\n- **Hill climbing**: Hill climbing repeatedly changes an artifact and retains changes that improve an evaluation signal. The presenter applied it first to UI scores and then to tool behavior and context reduction. Its usefulness depends more on the quality of the evaluation than on an elaborate initial prompt.\n- **Comparative evaluation**: Reviewing an interface beside its previous version and strong alternatives gives the reviewer a clearer quality scale. In the experiment, adding Claude Code and Codex screenshots caused reviewers to lower their assessment of an earlier T3 Code revision. Comparative evidence therefore made isolated approval less persuasive.\n- **Reviewer council**: The council consisted of several models receiving the request, relevant context, and screenshots while remaining read-only during review. Each supplied findings and a score, after which the implementing agent addressed the feedback. Agreement across providers was used as a stopping condition, although it did not eliminate scoring noise.\n- **Evaluation nondeterminism**: The same model can assign different scores to the same screenshot across separate reviews. Reference products rose from roughly the low-to-mid eights into the nines without changing, according to the presenter. Scores should therefore guide direction rather than serve as calibrated measurements.\n- **Target leakage**: If reviewers know the required score, they may unconsciously conform their judgments to it. The presenter suspected that exposing a 9.5 target influenced sub-agent ratings and proposed hiding the threshold from reviewers. A stronger setup separates the optimization goal from the review brief.\n- **Progressive reviewer escalation**: Expensive or usage-limited reviewers do not need to participate in every round. The presenter used one reviewer until its score was high enough, then brought in Opus and finally Muse. This preserves scarce capacity while still obtaining diverse judgment near the end.\n- **Programmatic evaluation**: When correctness can be represented as repeatable test cases, a deterministic evaluation is preferable to a visual score. The presenter categorized historical agent failures into an evaluation set, optimized behavior against it, and then reduced tool-description size while preserving the score. This also created a reusable regression test.\n- **Pareto optimization**: After improving tool-selection correctness, the presenter introduced a second constraint: make descriptions one-third their former size without losing the perfect evaluation result. This converts vague optimization into a two-dimensional goal—maintain quality while reducing cost. The presenter reports context reductions of 52% in one configuration and 78% with tool search enabled.\n\n## How It Works\n\n1. Define the artifact and observable evidence: for UI work, use representative before-and-after screenshots across important states and themes.\n2. Select strong reference products and explicit review categories such as hierarchy, typography, contrast, spacing, consistency, iconography, and clarity.\n3. Ask independent reviewers to inspect the same evidence without modifying the implementation. Request findings and category-level scores.\n4. Aggregate repeated criticisms and disagreements. Have the implementing agent address concrete issues rather than merely chase the average score.\n5. Capture fresh screenshots and begin a new review round. Record scores by reviewer and round so regressions remain visible.\n6. Keep the score threshold hidden from reviewers when possible, and periodically rerun unchanged references to estimate scoring drift.\n7. Add costly reviewers only after an initial reviewer reaches an acceptable level. Stop when improvements flatten, costs outweigh likely gains, or human inspection finds the result shippable.\n8. When the problem can be tested directly, replace subjective scoring with a repeatable evaluation suite and optimize secondary constraints only after correctness is stable.\n\n## Training Exercise\n\n1. Choose one screen from an existing application and capture it in two representative states, such as light and dark mode.\n2. Select two well-designed reference interfaces that solve a comparable interaction problem.\n3. Define six review categories: hierarchy, typography, contrast, spacing, consistency, and clarity. Do not disclose a desired score to reviewers.\n4. Ask three independent reviewers to score every interface from 1–10 and provide the three highest-impact changes. Keep the reviews read-only.\n5. Consolidate findings that appear in at least two reviews, implement the top three, and capture new screenshots.\n6. Run a fresh review round with the screenshots shuffled so reviewers cannot rely on ordering. Record every score and comment in a small table.\n7. Repeat for at most three rounds, then compare score movement with your own visual judgment. Note any unchanged reference whose score moved by more than one point as evidence of evaluator noise.\n8. Finish by writing a shipping decision based on observed improvements, remaining usability risks, evaluation stability, and iteration cost—not the headline score alone.\n\n## Test Yourself\n\n\u003cdetails>\u003csummary>Why did adding competing products to the review produce a more useful evaluation?\u003c/summary>\n\nAn interface can look acceptable when judged alone because the reviewer lacks a demanding reference point. Side-by-side comparison exposed a larger quality gap and changed one reviewer's assessment of the revised UI from 9/10 to 7.4/10.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>Why should a target such as 9.5/10 not be treated as proof of design quality?\u003c/summary>\n\nThe models produced inconsistent scores for unchanged screenshots, and knowledge of the target may have biased their ratings. The score is useful for directing iteration, but visual inspection, independent reviewers, and user validation are still needed.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>When is a programmatic evaluation preferable to a reviewer council?\u003c/summary>\n\nUse a programmatic evaluation when success can be expressed as repeatable cases, such as choosing the correct tool or reducing context without regressions. It provides a more stable signal than subjective visual scoring and makes later changes testable.\n\n\u003c/details>\n\n## Further Reading\n\n- [Source video](https://www.youtube.com/watch?v=xq0eB8vxeqk)\n- [T3](https://t3.gg)\n- [Magic Patterns](https://soydev.link/magicpatterns)",
+    "related": [
+      {
+        "id": "2026-07-22-how-cursor-frames-model-training-as-a-recursive-improvement-loop-54da844e98",
+        "title": "How Cursor Frames Model Training as a Recursive Improvement Loop",
+        "date": "2026-07-22",
+        "shared_tags": [
+          "ai-agents",
+          "coding-agents",
+          "evaluation",
+          "llm-evaluation",
+          "software-engineering"
+        ]
+      },
+      {
+        "id": "2026-10-13-building-reliable-personal-ai-agents-through-focus-evaluation-and-trust-9911d07979",
+        "title": "Building Reliable Personal AI Agents Through Focus, Evaluation, and Trust",
+        "date": "2026-10-13",
+        "shared_tags": [
+          "ai-agents",
+          "evaluation",
+          "llm-evaluation",
+          "product-and-design"
+        ]
+      },
+      {
+        "id": "2026-05-27-evaluating-long-running-ai-coding-agents-in-practice",
+        "title": "Evaluating Long-Running AI Coding Agents in Practice",
+        "date": "2026-05-27",
+        "shared_tags": [
+          "ai-agents",
+          "coding-agents",
+          "evaluation",
+          "llm-evaluation"
+        ]
+      },
+      {
+        "id": "2026-09-03-evaluating-agentic-coding-models-in-real-work-cost-prompting-and-merge-l-1f175056df",
+        "title": "Evaluating Agentic Coding Models in Real Work: Cost, Prompting, and Merge-Loop Quality",
+        "date": "2026-09-03",
+        "shared_tags": [
+          "ai-agents",
+          "coding-agents",
+          "llm-evaluation",
+          "software-engineering"
+        ]
+      }
+    ]
+  },
+  {
     "id": "2026-12-02-agent-native-computing-turns-linuxs-old-friction-into-an-advantage-29036aa654",
     "title": "Agent-Native Computing Turns Linux’s Old Friction into an Advantage",
     "date": "2026-12-02",
@@ -3491,6 +3568,17 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
     "content": "## TL;DR\n\n> A useful personal AI agent requires more than a capable model: a focused team must define concrete behaviors, measure reliability, and earn permission to handle progressively larger tasks. Distribution creates awareness, but dependable outcomes create lasting use.\n\n## Key Takeaways\n\n1. Turn an inspiring prototype into a dependable product by defining required behaviors, building evaluations for each one, and treating missed launch thresholds as blockers.\n2. Optimize the model and product together; Wang reports that Muse’s user experience was highly sensitive to task execution, communication, and requests for clarification.\n3. Earn user trust incrementally: complete a small task reliably, then let the user delegate progressively larger and more consequential tasks.\n4. Protect product coherence with a small team and a clear point of view; Wang says fewer than 200 people handled Muse’s combined model and product work.\n5. Market the benefit users receive, not the company or underlying research; recognizable, shareable screenshots can turn successful use cases into word-of-mouth distribution.\n6. Match management to the payoff distribution: optimize repeatable work like a skyscraper project, but give exceptional people room to explore when rare discoveries can dominate the returns.\n\n## Key Moments\n\n- [5:45](https://www.youtube.com/watch?v=S6l3aRsecuE&t=345s) — Learn how a one-to-two-week prototype became a consumer product through seven months of reliability work.\n- [13:02](https://www.youtube.com/watch?v=S6l3aRsecuE&t=782s) — See how more than 100 required agent behaviors were converted into evaluations and an iterative improvement program.\n- [21:48](https://www.youtube.com/watch?v=S6l3aRsecuE&t=1308s) — Learn how per-behavior launch thresholds and a green-across-the-board checkpoint informed the release decision.\n- [23:20](https://www.youtube.com/watch?v=S6l3aRsecuE&t=1400s) — Understand why a coherent product needs one strong point of view instead of accumulated stakeholder features.\n- [34:48](https://www.youtube.com/watch?v=S6l3aRsecuE&t=2088s) — See how successful agent adoption develops as a sequence of progressively larger trust falls.\n- [1:08:05](https://www.youtube.com/watch?v=S6l3aRsecuE&t=4085s) — Learn when to manage work as an efficiency-driven skyscraper project versus a power-law diamond-mining search.\n\n## Overview\n\nThe source presents Muse as Meta’s attempt to turn personal AI agents from impressive but unreliable experiments into a polished consumer product. Alexandr Wang reports that the team produced an initial prototype in one to two weeks, then spent seven months improving the combined model and product before launch.\n\nThe practical lesson applies to founders, product leaders, AI engineers, and research managers: define the experience precisely, evaluate the behaviors that support it, preserve a coherent product vision, and design adoption around earned trust. Wang also contrasts two operating systems for teams—continuous process optimization and exploration for rare, outsized discoveries.\n\n## Key Concepts\n\n- **Personal agent**: A personal agent does more than answer questions: it takes actions, manages workflows, and helps pursue a user’s goals. Wang frames this as a “second mind” that can reduce unwanted work and increase human agency, though this is his long-term vision rather than an established outcome.\n- **Behavior-based evaluation**: The Muse team reportedly listed more than 100 specific capabilities and behaviors required from the model. It then built evaluations, reviewed weak areas, and trained against those gaps, converting a broad product ambition into measurable engineering work.\n- **Launch-blocking thresholds**: Each evaluated behavior received a threshold distinguishing unacceptable performance from good performance. Wang says checkpoints that passed 80 rows but failed 20 were rejected; launch confidence arrived only when a specially trained checkpoint was green across the board and also felt substantially better in use.\n- **Model-product co-design**: An agent’s interface cannot compensate for an unreliable model, and a capable model does not automatically produce a comprehensible consumer experience. The team tested execution reliability, communication, clarification behavior, onboarding, and multiple model versions as one connected system.\n- **Progressive trust**: Wang describes adoption as a trust fall: users begin with a small request, observe success, and then delegate something larger. Reliability at every stage matters because trust compounds through successful action but can collapse after inconsistent results.\n- **Single product point of view**: Large organizations can produce fragmented products when many teams insert unrelated priorities. Wang argues that Muse needed one cohesive experience; he credits Nat Friedman’s taste and sensibility as a major influence on that coherence.\n- **Shareable proof of value**: The discussion argues that users care primarily about what a product can do for them. Screenshots of completed tasks, recognizable visual elements, and concrete user stories can make value legible and portable across group chats and social networks.\n- **Skyscrapers versus diamond mining**: Skyscraper work rewards repeatable execution and incremental efficiency improvements. Diamond-mining work has power-law returns: most attempts contribute little, but a rare breakthrough can justify extensive experimentation, so leaders must provide talented researchers with autonomy, time, and resources.\n\n## How It Works\n\n1. Choose a specific user outcome and express it as one coherent product point of view.\n\n2. Decompose that outcome into observable agent behaviors, including task execution, status communication, clarification, recovery, and onboarding.\n\n3. Build an evaluation for every important behavior and define two thresholds: launch-blocking and good.\n\n4. Iterate on the model and interface together. Use structured evaluations, fresh-user testing, and comparisons between model versions.\n\n5. Launch only when required behaviors clear their thresholds and hands-on use confirms that the experience is consistently valuable.\n\n6. Onboard through progressively larger tasks so successful outcomes accumulate into trust.\n\n7. Promote concrete outcomes through user stories and screenshots that show the benefit without requiring an explanation of the underlying research.\n\n8. Organize the team for the work: use tight process optimization for repeatable production and flatter, autonomy-heavy structures for uncertain research with power-law upside.\n\n## Training Exercise\n\nDesign a reliability plan for a personal agent that organizes a busy week.\n\n1. Write one sentence defining the promised outcome, such as: “Turn messages, commitments, and deadlines into a confirmed weekly plan.”\n\n2. List 10 observable behaviors the agent needs, including detecting ambiguity, requesting approval before consequential actions, reporting failure, and preserving user constraints.\n\n3. Create one realistic test for each behavior and define a launch-blocking threshold. Avoid vague criteria such as “feels smart.”\n\n4. Arrange three onboarding tasks by increasing risk: summarize commitments, draft a schedule, then make or modify a real booking only after confirmation.\n\n5. Run five test scenarios, record each failure, and classify it as a model, interface, tool, or expectation-setting problem.\n\n6. Revise the system until every launch-blocking test passes, then ask a new user to try it without coaching.\n\n7. Capture one concise, privacy-safe example showing the completed outcome; evaluate whether the proof of value is understandable from the screenshot alone.\n\n## Test Yourself\n\n\u003cdetails>\u003csummary>Why was an impressive prototype insufficient evidence that Muse was ready to launch?\u003c/summary>\n\nThe early prototype sometimes produced magical results but frequently failed. The team therefore defined more than 100 behaviors, measured them with evaluations, and waited until a model checkpoint cleared every launch-blocking threshold.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>How does the trust-fall model affect onboarding for a personal agent?\u003c/summary>\n\nNew users should first delegate a small, low-risk task and see it completed reliably. Each success supports a slightly larger delegation, while an early failure can stop the progression before the agent becomes part of the user’s routine.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>When should a leader use the skyscraper model rather than the diamond-mining model?\u003c/summary>\n\nUse the skyscraper model when output scales relatively linearly and repeated process improvements compound, as Wang describes for data operations. Use diamond mining when most experiments may fail but one exceptional discovery can outweigh the rest, as he says is common in AI research.\n\n\u003c/details>\n\n## Further Reading\n\n- [Episode show notes](https://www.davidsenra.com/episode/alexandr-wang)\n- [Source interview on YouTube](https://www.youtube.com/watch?v=S6l3aRsecuE)",
     "related": [
       {
+        "id": "2026-12-05-hill-climbing-agentic-ui-design-with-comparative-review-loops-3d3c45cb11",
+        "title": "Hill-Climbing Agentic UI Design with Comparative Review Loops",
+        "date": "2026-12-05",
+        "shared_tags": [
+          "ai-agents",
+          "evaluation",
+          "llm-evaluation",
+          "product-and-design"
+        ]
+      },
+      {
         "id": "2026-05-27-evaluating-long-running-ai-coding-agents-in-practice",
         "title": "Evaluating Long-Running AI Coding Agents in Practice",
         "date": "2026-05-27",
@@ -3513,16 +3601,6 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
         "id": "2026-07-12-ai-engineering-in-the-llm-era-building-reliable-products-from-models-tools-and-e",
         "title": "AI Engineering in the LLM Era: Building Reliable Products from Models, Tools, and Evaluation",
         "date": "2026-07-12",
-        "shared_tags": [
-          "ai-agents",
-          "evaluation",
-          "llm-evaluation"
-        ]
-      },
-      {
-        "id": "2026-07-22-how-cursor-frames-model-training-as-a-recursive-improvement-loop-54da844e98",
-        "title": "How Cursor Frames Model Training as a Recursive Improvement Loop",
-        "date": "2026-07-22",
         "shared_tags": [
           "ai-agents",
           "evaluation",
@@ -6092,6 +6170,16 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
         ]
       },
       {
+        "id": "2026-12-05-hill-climbing-agentic-ui-design-with-comparative-review-loops-3d3c45cb11",
+        "title": "Hill-Climbing Agentic UI Design with Comparative Review Loops",
+        "date": "2026-12-05",
+        "shared_tags": [
+          "ai-agents",
+          "llm-evaluation",
+          "software-engineering"
+        ]
+      },
+      {
         "id": "2026-08-14-evaluating-an-agent-focused-model-release-grok-46-in-practice-9afca9ae17",
         "title": "Evaluating an Agent-Focused Model Release: Grok 4.6 in Practice",
         "date": "2026-08-14",
@@ -6099,16 +6187,6 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
           "ai-agents",
           "ai-models",
           "llm-evaluation"
-        ]
-      },
-      {
-        "id": "2026-07-22-how-cursor-frames-model-training-as-a-recursive-improvement-loop-54da844e98",
-        "title": "How Cursor Frames Model Training as a Recursive Improvement Loop",
-        "date": "2026-07-22",
-        "shared_tags": [
-          "ai-agents",
-          "llm-evaluation",
-          "software-engineering"
         ]
       }
     ]
@@ -7115,6 +7193,16 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
     "content": "## TL;DR\n\n> DHH’s practical AI workflow shifts software development from manually specifying implementation toward defining outcomes, testing generated software, and steering revisions. This matters because faster implementation makes human judgment about product direction, architecture, and quality the main constraint.\n\n## Key Takeaways\n\n1. Start with a concrete user problem and desired outcome instead of a detailed implementation plan.\n2. Ask an agent for a working version—or 2–3 distinct approaches when the solution’s shape is unclear—then evaluate the software by using it.\n3. Report observed problems in product terms first; give code-level instructions when architecture, security, or performance requires them.\n4. Review AI-generated changes for system-wide cohesion before merging them into a mature codebase, because a locally reasonable patch can still weaken the overall architecture.\n5. Use agents to widen the option space through prototyping and revisions, then use human taste to select what should exist and reject what should not.\n6. According to DHH, agentic development and traditional programming are related but distinct skills, with product judgment becoming more important as implementation gets cheaper.\n7. In collaborative and open-source work, delegate test scaffolding, bug reproduction, pull-request summaries, and first-pass review to agents while maintainers retain responsibility for direction and standards.\n\n## Overview\n\nThis lesson distills David Heinemeier Hansson's account of how AI changed his software workflow from code-first programming to agent-steered product building. The source is a long-form interview, so its strongest claims are experiential and argumentative rather than experimentally verified. Treat statements about model capability, productivity gains, and the future of programming as informed opinions from one practitioner, not settled evidence. The durable takeaway is a working method: define outcomes, let agents generate and revise implementations, preserve architectural judgment where it matters, and evaluate software by using it rather than over-specifying it upfront.\n\n## Key Concepts\n\n- **From implementation-first to outcome-first**: The source argues that the biggest change is not just better autocomplete, but a shift from telling computers exactly how to build something toward describing the problem and evaluating the result. In this model, the human contribution moves upward toward goals, constraints, and taste.\n- **Agentic development is not the same as traditional programming**: DHH distinguishes between understanding and writing low-level program structures versus directing an agent to produce software. His claim is that these are related but different skills, and that product judgment can matter more than manual coding speed in the new workflow.\n- **Architecture still matters, especially in existing codebases**: A central caution in the interview is that unrestricted AI-generated changes can damage coherence in a mature product. The lesson is not 'let the model do anything,' but 'use agents aggressively while keeping a strong review standard for structure, boundaries, and long-term maintainability.'\n- **Iterate through use, not exhaustive upfront specification**: The source connects modern AI workflows to agile ideas: people often do not know what they want until they can interact with a working version. Agents make this cheaper, so rapid prototyping, comparison, and refinement become the main design loop.\n- **Taste becomes a primary bottleneck**: The interview argues that many teams are constrained less by implementation capacity than by vision, prioritization, and judgment. If software becomes cheaper to produce, selecting what should exist and what should be rejected becomes more important.\n- **Open source shifts from contribution scarcity to contribution filtering**: DHH describes a world where more people can propose changes because agents lower the skill barrier. That does not remove the need for maintainers; it changes their job from writing everything themselves to filtering, validating, and selecting high-value contributions.\n\n## How It Works\n\nUse this workflow. Start with a concrete user problem, not a detailed implementation plan. Ask the agent for a working version, or for 2-3 distinct approaches if the shape is unclear. Interact with the result immediately and record what feels wrong, missing, slow, or awkward. Feed back observations in product terms first, and only drop to code-level instructions when architecture, security, or performance genuinely require it. In an existing codebase, review for cohesion before merging: a locally reasonable patch can still weaken the system as a whole. For collaborative or open-source work, let agents handle drudge work such as test scaffolding, bug reproduction, PR summaries, and first-pass review, then keep human judgment focused on direction, standards, and tradeoffs. The operating principle is simple: widen the option space with agents, then narrow it with human taste.\n\n## Training Exercise\n\nPick a tool you use often that feels 80% right but 20% annoying. Write a one-paragraph problem statement describing the user, the job to be done, and the 3 most important frustrations. Then do three rounds: first, have an agent generate a minimal prototype; second, use it and list only observed problems, not implementation ideas; third, ask for two alternative revisions and choose one based on clarity, speed, or usability. After that, write a short review answering: what decisions required taste, what required technical review, and where the agent improved or harmed architectural quality.\n\n## Test Yourself\n\n\u003cdetails>\u003csummary>How does an outcome-first AI workflow differ from implementation-first programming?\u003c/summary>\n\nThe human defines the problem, goals, and constraints, then evaluates and steers generated implementations instead of specifying every low-level construction step. DHH argues that this moves more of the human contribution toward judgment and taste.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>Why does architecture still require close attention when agents modify an existing codebase?\u003c/summary>\n\nAn agent can produce a patch that solves an isolated problem while weakening boundaries, consistency, or long-term maintainability. Human review must therefore assess how the change affects the system as a whole.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>What is the core iteration loop recommended by the lesson?\u003c/summary>\n\nGenerate a working prototype, use it immediately, record observed shortcomings, and request revised or alternative versions. Let agents expand the available options, then choose among them using product judgment and technical review.\n\n\u003c/details>\n\n## Further Reading\n\n- [YouTube source video](https://www.youtube.com/watch?v=NYFGCESmikA)",
     "related": [
       {
+        "id": "2026-12-05-hill-climbing-agentic-ui-design-with-comparative-review-loops-3d3c45cb11",
+        "title": "Hill-Climbing Agentic UI Design with Comparative Review Loops",
+        "date": "2026-12-05",
+        "shared_tags": [
+          "ai-agents",
+          "coding-agents",
+          "software-engineering"
+        ]
+      },
+      {
         "id": "2026-11-04-designing-software-data-and-infrastructure-for-an-agent-first-world-d3a7d2a9ba",
         "title": "Designing Software, Data, and Infrastructure for an Agent-First World",
         "date": "2026-11-04",
@@ -7142,16 +7230,6 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
           "ai-agents",
           "coding-agents",
           "open-source"
-        ]
-      },
-      {
-        "id": "2026-07-22-how-cursor-frames-model-training-as-a-recursive-improvement-loop-54da844e98",
-        "title": "How Cursor Frames Model Training as a Recursive Improvement Loop",
-        "date": "2026-07-22",
-        "shared_tags": [
-          "ai-agents",
-          "coding-agents",
-          "software-engineering"
         ]
       }
     ]
@@ -8904,13 +8982,13 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
         ]
       },
       {
-        "id": "2026-11-03-agentic-software-delivery-across-models-repositories-tools-and-git-aa911d4212",
-        "title": "Agentic software delivery across models, repositories, tools, and Git",
-        "date": "2026-11-03",
+        "id": "2026-12-05-hill-climbing-agentic-ui-design-with-comparative-review-loops-3d3c45cb11",
+        "title": "Hill-Climbing Agentic UI Design with Comparative Review Loops",
+        "date": "2026-12-05",
         "shared_tags": [
           "ai-agents",
-          "automation-workflows",
-          "coding-agents"
+          "coding-agents",
+          "product-and-design"
         ]
       }
     ]
@@ -11266,6 +11344,17 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
         ]
       },
       {
+        "id": "2026-12-05-hill-climbing-agentic-ui-design-with-comparative-review-loops-3d3c45cb11",
+        "title": "Hill-Climbing Agentic UI Design with Comparative Review Loops",
+        "date": "2026-12-05",
+        "shared_tags": [
+          "ai-agents",
+          "coding-agents",
+          "evaluation",
+          "software-engineering"
+        ]
+      },
+      {
         "id": "2026-07-22-how-cursor-frames-model-training-as-a-recursive-improvement-loop-54da844e98",
         "title": "How Cursor Frames Model Training as a Recursive Improvement Loop",
         "date": "2026-07-22",
@@ -11284,17 +11373,6 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
           "ai-agents",
           "coding-agents",
           "prompt-engineering"
-        ]
-      },
-      {
-        "id": "2026-07-19-agentic-engineering-unhobbling-models-by-reducing-unknown-unknowns-e57c842d10",
-        "title": "Agentic Engineering: Unhobbling Models by Reducing Unknown Unknowns",
-        "date": "2026-07-19",
-        "shared_tags": [
-          "ai-agents",
-          "prompt-engineering",
-          "prompting",
-          "software-engineering"
         ]
       }
     ]
@@ -11821,6 +11899,15 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
         ]
       },
       {
+        "id": "2026-12-05-hill-climbing-agentic-ui-design-with-comparative-review-loops-3d3c45cb11",
+        "title": "Hill-Climbing Agentic UI Design with Comparative Review Loops",
+        "date": "2026-12-05",
+        "shared_tags": [
+          "product-and-design",
+          "software-engineering"
+        ]
+      },
+      {
         "id": "2026-08-27-agentic-software-development-a-practical-lesson-from-dhhs-ai-workflow-1935569479",
         "title": "Agentic Software Development: A Practical Lesson from DHH’s AI Workflow",
         "date": "2026-08-27",
@@ -11833,15 +11920,6 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
         "id": "2026-09-10-designing-ai-agents-that-feel-like-trusted-teammates-c4132dcd87",
         "title": "Designing AI Agents That Feel Like Trusted Teammates",
         "date": "2026-09-10",
-        "shared_tags": [
-          "product-and-design",
-          "product-design"
-        ]
-      },
-      {
-        "id": "2026-07-13-understanding-as-the-new-bottleneck-in-building-with-ai",
-        "title": "Understanding as the New Bottleneck in Building with AI",
-        "date": "2026-07-13",
         "shared_tags": [
           "product-and-design",
           "product-design"
@@ -12020,6 +12098,18 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
         ]
       },
       {
+        "id": "2026-12-05-hill-climbing-agentic-ui-design-with-comparative-review-loops-3d3c45cb11",
+        "title": "Hill-Climbing Agentic UI Design with Comparative Review Loops",
+        "date": "2026-12-05",
+        "shared_tags": [
+          "ai-agents",
+          "coding-agents",
+          "evaluation",
+          "llm-evaluation",
+          "software-engineering"
+        ]
+      },
+      {
         "id": "2026-11-14-how-verifiable-ai-research-could-enable-recursive-self-improvement-36c07f39c3",
         "title": "How Verifiable AI Research Could Enable Recursive Self-Improvement",
         "date": "2026-11-14",
@@ -12038,17 +12128,6 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
           "ai-agents",
           "machine-learning",
           "reinforcement-learning"
-        ]
-      },
-      {
-        "id": "2026-05-27-evaluating-long-running-ai-coding-agents-in-practice",
-        "title": "Evaluating Long-Running AI Coding Agents in Practice",
-        "date": "2026-05-27",
-        "shared_tags": [
-          "ai-agents",
-          "coding-agents",
-          "evaluation",
-          "llm-evaluation"
         ]
       }
     ]
@@ -19177,6 +19256,17 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
     "content": "## TL;DR\n\n> Judge a long-running coding agent by verified progress, correctness, and required supervision—not by how many hours it runs or how much code it produces. A fair evaluation needs a bounded task, consistent environment, objective validation, intervention tracking, and safety guardrails.\n\n## Key Takeaways\n\n1. Measure task completion, correctness, test pass rate, iterations, time stuck, rollbacks, cost, and human intervention—not code volume or session duration.\n2. Look for convergence: effective agents narrow the problem, make increasingly targeted changes, improve validation, and learn from test or build output.\n3. Treat repeated edits, uninformative command retries, scattered changes, and invented assumptions about APIs or architecture as warning signs.\n4. Compare agents using the same repository snapshot, prompt, permissions, and test harness so setup and operator differences do not distort the result.\n5. Use sandboxed repositories, scoped credentials, ephemeral environments, and approval gates to prevent secret exposure, production damage, and irreversible actions.\n6. Prefer long-running agents for well-specified work such as tests, repetitive refactors, failure investigation, feature scaffolding, and draft pull requests.\n7. Run a controlled 60–90 minute experiment on a small repository, log every intervention in `agent-eval.md`, and score correctness, efficiency, code quality, test quality, and autonomy from 1–5.\n\n## Overview\n\nThis lesson explains how to think about a long-running AI coding agent experiment, where a model like Codex is allowed to operate for hours with minimal interruption. Even when the source material is only a video title, the scenario is highly relevant to engineers evaluating whether agentic coding tools can move beyond autocomplete and handle multi-step software work.\n\nWorking engineers care about this because the real question is not whether an AI can write a function, but whether it can sustain progress across planning, code changes, test execution, debugging, and recovery from mistakes. This lesson focuses on the practical framework for assessing such experiments: what to measure, where agent workflows break down, and how to build safe, reproducible evaluation loops inside a development environment.\n\n## Key Concepts\n\n- **Long-running coding agent**: A long-running coding agent is an AI system that performs a sequence of development tasks over an extended session rather than answering a single prompt. It typically plans work, edits files, runs commands, inspects outputs, and iterates toward a goal such as implementing a feature or fixing bugs.\n- **Agent loop**: The agent loop is the repeated cycle of observe, decide, act, and verify. In software tasks, this usually means reading the codebase, choosing a change, editing files, running tests or builds, and using the results to decide the next action.\n- **Autonomy vs supervision**: Autonomy determines how much freedom the agent has to choose actions without human input, while supervision defines the guardrails around those actions. More autonomy can increase throughput, but it also increases the chance of wasted work, incorrect assumptions, or destructive changes.\n- **Evaluation criteria**: Useful evaluation goes beyond whether the agent produced code. Engineers should measure task completion, correctness, test pass rate, number of iterations, time spent stuck, rollback frequency, and the amount of human intervention required.\n- **Failure modes**: Agentic coding systems commonly fail by misunderstanding requirements, making plausible but incorrect edits, repeatedly retrying ineffective fixes, or drifting away from the task. Identifying these patterns is essential if you want to decide where agents are trustworthy and where they still need tight control.\n- **Operational safety**: Safety in this context means constraining the environment so the agent cannot damage production systems, leak secrets, or perform irreversible actions. Sandboxed repos, ephemeral environments, scoped credentials, and explicit approval gates are standard protections.\n\n## How It Works\n\nA long-running AI coding experiment usually starts with a bounded objective: implement a feature, fix a bug, refactor a subsystem, or improve tests. The interesting part is not the initial prompt but the sustained execution. Over several hours, the agent must maintain context, choose what to inspect, modify code coherently, and recover when its first approach fails.\n\nAt a mechanical level, the workflow often looks like this:\n\n1. **Initial task intake**\n   - The agent receives a goal and possibly constraints.\n   - It inspects the repository structure, relevant files, and existing tests.\n   - It forms an implicit or explicit plan.\n\n2. **Action phase**\n   - It edits source files.\n   - It may add tests, adjust configuration, or update documentation.\n   - It executes local commands such as builds, linters, or test suites.\n\n3. **Feedback phase**\n   - The agent parses compiler errors, test failures, stack traces, and command output.\n   - It decides whether to refine the current approach, revert, or try a different strategy.\n\n4. **Iteration**\n   - This loop can repeat dozens or hundreds of times in a long session.\n   - The agent's quality depends heavily on whether each cycle reduces uncertainty or just creates more churn.\n\nWhat engineers should pay attention to in a six-hour run is the **shape of progress**. A good run usually shows these traits:\n\n- The agent narrows the problem over time.\n- Changes become more targeted rather than more scattered.\n- Test coverage or validation improves as implementation evolves.\n- The agent uses tool outputs to make better decisions.\n\nA weak run often looks different:\n\n- Repeated edits to the same files without convergence.\n- Superficial fixes that silence one error and create two more.\n- Excessive command retries with no new information.\n- Hallucinated assumptions about APIs, file names, or architecture.\n\nBecause the source is a video title rather than a transcript, the best technical takeaway is the evaluation framework itself. When someone says, \"I let Codex run for 6 hours,\" the important engineering question is not the novelty of the duration. It is whether the agent demonstrated reliable multi-step problem solving under realistic development conditions.\n\nA practical evaluation should include:\n\n- **Task definition**: Was the goal clear and objectively testable?\n- **Environment setup**: Did the agent work in a clean repo, container, or sandbox?\n- **Tool access**: Could it run tests, inspect logs, and search code?\n- **Intervention log**: How often did a human redirect it?\n- **Outcome quality**: Did the final result actually solve the problem?\n- **Cost profile**: How much time, compute, and supervision were required?\n\nIf you are comparing agentic coding tools, structure the benchmark so each system gets the same repository snapshot, prompt, permissions, and test harness. Otherwise, you are mostly measuring setup differences and operator behavior instead of the model's real coding ability.\n\nIn production engineering teams, the strongest use cases for long-running agents today tend to be:\n\n- Writing or extending tests\n- Performing repetitive refactors\n- Scaffolding well-understood features\n- Investigating failures and summarizing likely root causes\n- Preparing draft pull requests for human review\n\nThe weakest use cases are usually tasks with ambiguous requirements, hidden business rules, poor test coverage, or cross-system side effects. In those cases, the agent can appear productive for hours while making very little real progress.\n\n## Training Exercise\n\nRun your own controlled mini-experiment to evaluate an AI coding agent over a 60-90 minute session.\n\n### Goal\nMeasure whether an agent can complete a small but realistic software task with limited supervision.\n\n### Setup\n1. Choose a small repository you understand well.\n2. Create a new branch.\n3. Define one task with a clear success criterion, for example:\n   - add input validation to an API handler\n   - fix a reproducible bug\n   - add tests for an existing utility module\n4. Prepare a validation command such as:\n\n```bash\nnpm test\n# or\npytest -q\n# or\ngo test ./...\n```\n\n### Step-by-step\n1. **Write the task brief**\n   Include:\n   - objective\n   - files or modules likely involved\n   - constraints\n   - exact definition of done\n\n2. **Set guardrails**\n   - no production credentials\n   - no network access if not needed\n   - no force-push or destructive git commands\n   - require human approval before dependency upgrades\n\n3. **Start the session**\n   Let the agent inspect the codebase, propose a plan, and begin making changes.\n\n4. **Log every intervention**\n   Create a file named `agent-eval.md` and record:\n   - timestamp\n   - what the agent attempted\n   - whether it learned from failures\n   - when you had to redirect it\n\n5. **Score the result**\n   At the end, rate the run from 1-5 on:\n   - correctness\n   - efficiency\n   - code quality\n   - test quality\n   - autonomy\n\n6. **Perform a postmortem**\n   Answer these questions:\n   - Where did the agent lose time?\n   - Did it use test output effectively?\n   - Were failures due to model reasoning, missing context, or poor environment setup?\n   - Would you trust it on a similar task again?\n\n### Optional scoring template\nUse this simple markdown table:\n\n```md\n| Metric            | Score (1-5) | Notes |\n|-------------------|-------------|-------|\n| Task completion   |             |       |\n| Correctness       |             |       |\n| Test pass rate    |             |       |\n| Human intervention|             |       |\n| Code quality      |             |       |\n| Time to converge  |             |       |\n```\n\n### Stretch exercise\nRepeat the same task twice:\n- once with a short, tightly scoped prompt\n- once with a broader autonomous instruction set\n\nCompare which setup leads to better convergence. This will teach you whether your bottleneck is model capability or task framing.\n\n## Test Yourself\n\n\u003cdetails>\u003csummary>Why is a six-hour runtime not evidence that a coding agent performed well?\u003c/summary>\n\nDuration measures activity, not useful progress. Performance should be judged by whether the agent completed an objectively testable task correctly, converged efficiently, and minimized human intervention.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>What makes a comparison between two coding agents fair and reproducible?\u003c/summary>\n\nGive both agents the same repository snapshot, task prompt, permissions, environment, and test harness. Record interventions and costs so differences in setup or operator behavior are not mistaken for model capability.\n\n\u003c/details>\n\n\u003cdetails>\u003csummary>What distinguishes a healthy agent loop from an unproductive one?\u003c/summary>\n\nA healthy loop uses build and test feedback to reduce uncertainty and make more targeted changes. An unproductive loop repeatedly edits the same areas, retries commands without learning, introduces new failures, or drifts from the original goal.\n\n\u003c/details>\n\n## Further Reading\n\n- [OpenAI API Platform Documentation](https://platform.openai.com/docs)\n- [OpenAI Safety Best Practices](https://platform.openai.com/docs/guides/safety-best-practices)\n- [SWE-bench: Can Language Models Resolve Real-World GitHub Issues?](https://www.swebench.com/)\n- [Anthropic: Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents)",
     "related": [
       {
+        "id": "2026-12-05-hill-climbing-agentic-ui-design-with-comparative-review-loops-3d3c45cb11",
+        "title": "Hill-Climbing Agentic UI Design with Comparative Review Loops",
+        "date": "2026-12-05",
+        "shared_tags": [
+          "ai-agents",
+          "coding-agents",
+          "evaluation",
+          "llm-evaluation"
+        ]
+      },
+      {
         "id": "2026-07-22-how-cursor-frames-model-training-as-a-recursive-improvement-loop-54da844e98",
         "title": "How Cursor Frames Model Training as a Recursive Improvement Loop",
         "date": "2026-07-22",
@@ -19206,16 +19296,6 @@ actionability: 3                # 0 awareness … 3 apply today (Jev)
           "ai-agents",
           "coding-agents",
           "developer-tools"
-        ]
-      },
-      {
-        "id": "2026-10-13-building-reliable-personal-ai-agents-through-focus-evaluation-and-trust-9911d07979",
-        "title": "Building Reliable Personal AI Agents Through Focus, Evaluation, and Trust",
-        "date": "2026-10-13",
-        "shared_tags": [
-          "ai-agents",
-          "evaluation",
-          "llm-evaluation"
         ]
       }
     ]
